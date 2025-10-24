@@ -1,28 +1,60 @@
 import java.util.*;
 
 public class Biblioteca{
-    private ArrayList<Libro> Libros;
-    private ArrayList<Usuario> Usuario;
+    private ArrayList<Material> publicaciones;
+    private ArrayList<Miembro> Usuario;
     private Scanner sc=new Scanner(System.in);
 
     public Biblioteca(){
-        Libros=new ArrayList<>();
+        publicaciones=new ArrayList<>();
         Usuario=new ArrayList<>();
+        RegistrarPublicaciones();
+    }
+    
+    public void RegistrarPublicaciones(){
         System.out.print("Cuantos Libros desea registrar: ");
         int cantidad=sc.nextInt();
         sc.nextLine();
         for (int i = 0; i < cantidad; i++) {
-            Libros.add(new Libro());
+            publicaciones.add(new Material());
         }
     }
-    
+
     public void RegistrarUsuario(){
-        Usuario.add(new Usuario());
+        Usuario.add(new Miembro());
+    }
+
+    public String ConfirmacionUsuarioNuevo(){
+        System.out.println("Eres usuario nuevo?");
+        String confirmacion=sc.next().toUpperCase();
+        if(confirmacion.equals("SI")){
+            RegistrarUsuario();}
+        return confirmacion;
+    }
+
+    public int VerPosicion(){
+        String nombre;
+        int posicion=0;
+        String confirmacion=ConfirmacionUsuarioNuevo();
+        if(confirmacion.equals("NO")){
+            System.out.println("Indique su nombre");
+            sc.nextLine();
+            nombre=sc.nextLine();
+            for (int i = 0; i < Usuario.size(); i++) {
+                if(Usuario.get(i).getNombre().equals(nombre))
+                    posicion=i;
+            }
+        }
+        else{
+            posicion=Usuario.size()-1;
+        }
+        return posicion;
     }
 
     public void PrestarLibro(){
         int posicion=VerPosicion();
-        Usuario.get(posicion).VerificarLibro(Libros); 
+
+        Usuario.get(posicion).puedeTomar(publicaciones); 
         Usuario.get(posicion).TomarPrestadoLibros();
     }
 
@@ -48,32 +80,9 @@ public class Biblioteca{
                 }
             }
         }
+    }
+
+    public Material BuscarMaterial(){
         
-    }
-    
-    public String ConfirmacionUsuarioNuevo(){
-        System.out.println("Eres usuario nuevo?");
-        String confirmacion=sc.next().toUpperCase();
-        if(confirmacion.equals("SI")){
-            RegistrarUsuario();}
-        return confirmacion;
-    }
-    public int VerPosicion(){
-        String nombre;
-        int posicion=0;
-        String confirmacion=ConfirmacionUsuarioNuevo();
-        if(confirmacion.equals("NO")){
-            System.out.println("Indique su nombre");
-            sc.nextLine();
-            nombre=sc.nextLine();
-            for (int i = 0; i < Usuario.size(); i++) {
-                if(Usuario.get(i).getNombre().equals(nombre))
-                    posicion=i;
-            }
-        }
-        else{
-            posicion=Usuario.size()-1;
-        }
-        return posicion;
     }
 }
